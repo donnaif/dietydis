@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlitchCord Lite: تطبيق Discord خفيف بالعربية</title>
+<meta name="description" content="تطبيق Discord خفيف لـ Windows بواجهة عربية: أزرار اختصار داخل اللعبة، واسم اللعبة في حالتك، وإضافات.">
+<meta property="og:title" content="GlitchCord Lite">
+<meta property="og:description" content="تطبيق Discord خفيف لـ Windows بواجهة عربية">
+<link rel="icon" href="icon.png">
+<style>
+:root { --bg: #160b11; --panel: #21121a; --line: #3d2430; --text: #f4ecef; --soft: #c5b1ba; --accent: #f0e6ea; --mark: #d8345f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.85 "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 56px 24px 40px; }
+h1, h2, h3 { line-height: 1.35; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 12px; }
+h2 { font-size: 1.5rem; margin: 64px 0 20px; }
+h3 { font-size: 1.08rem; margin: 0 0 4px; }
+p { margin: 0 0 14px; max-width: 65ch; }
+a { color: #ff9db5; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #ff9db5; outline-offset: 3px; border-radius: 6px; }
+bdi, code { direction: ltr; unicode-bidi: isolate; }
+.top { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.top img { width: 184px; height: 184px; }
+.lead { font-size: 1.2rem; color: var(--soft); }
+.get { display: inline-block; margin: 14px 0 10px; padding: 14px 30px; border-radius: 12px; background: var(--accent); color: #2a0f1b; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.get:hover { background: #fff; }
+.note { color: var(--soft); font-size: .95rem; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px 36px; margin: 0; padding: 0; list-style: none; }
+.features li { border-top: 2px solid var(--mark); padding-top: 12px; }
+.features p { color: var(--soft); margin: 0; }
+ol { padding-inline-start: 24px; } li { margin-bottom: 8px; }
+details { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 14px 20px; margin-bottom: 12px; }
+summary { cursor: pointer; font-weight: 600; }
+details p:first-of-type { margin-top: 12px; }
+.hash { display: block; direction: ltr; text-align: left; overflow-wrap: anywhere; background: #0f070b; padding: 10px 14px; border-radius: 8px; font: 14px/1.6 Consolas, monospace; }
+footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--soft); font-size: .95rem; }
+@media (max-width: 640px) { main { padding-top: 32px; } .top { grid-template-columns: 1fr; gap: 20px; } .top img { width: 104px; height: 104px; order: -1; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>Discord أخف، وبالعربية</h1>
+      <p class="lead"><bdi>GlitchCord Lite</bdi> تطبيق صغير لـ <bdi>Windows</bdi> يفتح Discord بواجهة عربية، مع أدوات تحتاجها وأنت تلعب.</p>
+      <a class="get" id="get" href="https://github.com/donnaif/dietydis/releases/download/v1.2.11/GlitchCord-Lite-Setup-0.5.1.exe">تحميل لـ Windows</a>
+      <p class="note" id="version">لـ <bdi>Windows 10</bdi> و<bdi>11</bdi>، مجاني.</p>
+    </div>
+    <img src="icon.png" alt="شعار GlitchCord" width="184" height="184">
+  </header>
+
+  <h2>ماذا يقدّم؟</h2>
+  <ul class="features">
+    <li><h3>واجهة عربية</h3><p>قوائم Discord بالعربية، واتجاه صحيح للرسائل العربية والإنجليزية. ويمكنك العودة إلى الإنجليزية متى شئت.</p></li>
+    <li><h3>أزرار تعمل داخل اللعبة</h3><p>اكتم المايك أو السماعة، أو «اضغط لتتكلم»، من لوحة المفاتيح أو أزرار الفأرة الجانبية.</p></li>
+    <li><h3>اسم لعبتك في حالتك</h3><p>يرى أصدقاؤك ما تلعبه، وتستطيع إخفاء أي لعبة أو إيقاف الميزة كلها.</p></li>
+    <li><h3>حالة صحيحة</h3><p>لا تظهر «خامل» وأنت في منتصف اللعب.</p></li>
+    <li><h3>عدد الإشعارات على الأيقونة</h3><p>تعرف ما فاتك من شريط المهام دون فتح التطبيق.</p></li>
+    <li><h3>خفيف</h3><p>ملف التثبيت أقل من 3 ميجابايت، لأنه يستخدم محرك <bdi>WebView2</bdi> الموجود في Windows. ووضع اللعب يجمّد Discord وهو مخفي.</p></li>
+  </ul>
+
+  <h2>التثبيت</h2>
+  <ol>
+    <li>حمّل الملف وافتحه. لا يحتاج صلاحيات المسؤول.</li>
+    <li>قد يعرض Windows رسالة «حماية Windows لجهازك»، لأن الملف غير موقّع رقمياً بعد. تأكد أولاً أنك حمّلته من هذه الصفحة، ثم اختر «مزيد من المعلومات» و«التشغيل على أي حال».</li>
+    <li>سجّل الدخول في صفحة Discord نفسها. التطبيق لا يقرأ كلمة مرورك ولا يحفظها.</li>
+  </ol>
+  <p>بعدها يفحص التطبيق التحديثات بنفسه، ويسألك قبل تثبيت أي شيء.</p>
+  <details id="check" hidden>
+    <summary>كيف أتأكد أن الملف أصلي؟</summary>
+    <p>افتح <bdi>PowerShell</bdi> في مجلد التحميل واكتب:</p>
+    <code class="hash" id="command"></code>
+    <p style="margin-top:12px">يجب أن تطابق النتيجة هذه البصمة:</p>
+    <code class="hash" id="hash"></code>
+  </details>
+
+  <h2>قبل أن تبدأ</h2>
+  <details open><summary>هل هذا تطبيق رسمي من Discord؟</summary><p>لا. مشروع مستقل لا علاقة له بشركة Discord. وتعديل برنامج Discord يخالف شروط استخدامه، فالمسؤولية على من يستخدمه. الأفضل أن تجرّبه أولاً بحساب ثانٍ.</p></details>
+  <details><summary>ماذا يعرف التطبيق عني؟</summary><p>لا يوجد خادم خاص بنا ولا إحصاءات. تتواصل صفحة Discord مع Discord كما في المتصفح، ويتصل التطبيق بـ GitHub للبحث عن تحديثات، ويحمّل من Discord قائمة الألعاب المعروفة. تُقارَن البرامج المفتوحة بهذه القائمة على جهازك، ولا يصل إلى Discord من ذلك إلا اسم اللعبة ووقت بدئها. وقد تتصل الإضافات التي تفعّلها بنفسك بخدمات أخرى.</p></details>
+  <details><summary>كيف أحذفه؟</summary><p>من إعدادات Windows، ثم التطبيقات، ثم <bdi>GlitchCord Lite</bdi>، ثم إلغاء التثبيت.</p></details>
+
+  <footer>
+    مبني على <bdi>Vencord</bdi>، برخصة <bdi>GPL-3.0</bdi>. اسم Discord علامة تجارية لشركة <bdi>Discord Inc.</bdi>
+  </footer>
+</main>
+<script>
+// The newest Lite installer in the latest release. Without an answer, the button still downloads the version written in the page
+fetch("https://api.github.com/repos/donnaif/dietydis/releases/latest").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(release => {
+    const number = a => /^GlitchCord-Lite-Setup-(\d+)\.(\d+)\.(\d+)\.exe$/.exec(a.name)?.slice(1).reduce((n, p) => n * 1000 + +p, 0);
+    const newest = release.assets.filter(number).sort((a, b) => number(b) - number(a))[0];
+    if (!newest) return;
+    document.getElementById("get").href = newest.browser_download_url;
+    const version = newest.name.match(/\d+\.\d+\.\d+/)[0];
+    document.getElementById("version").innerHTML = `الإصدار <bdi>${version}</bdi>، بحجم <bdi>${(newest.size / 1048576).toFixed(1)}</bdi> ميجابايت، لـ <bdi>Windows 10</bdi> و<bdi>11</bdi>. مجاني.`;
+    if (!newest.digest?.startsWith("sha256:")) return;
+    document.getElementById("command").textContent = `(Get-FileHash .\\${newest.name}).Hash.ToLower()`;
+    document.getElementById("hash").textContent = newest.digest.slice(7);
+    document.getElementById("check").hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

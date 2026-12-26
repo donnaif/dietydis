@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GlitchCord Lite: تطبيق Discord خفيف بالعربية</title>
-<meta name="description" content="تطبيق Discord خفيف لـ Windows بواجهة عربية: أزرار اختصار داخل اللعبة، واسم اللعبة في حالتك، وإضافات.">
+<meta name="description" content="تطبيق Discord خفيف لـ Windows بواجهة عربية، مبرمج بلغة Rust: وضع لعب يوفّر الرام، وأزرار اختصار داخل اللعبة، وأكثر من 160 إضافة.">
 <meta property="og:title" content="GlitchCord Lite">
 <meta property="og:description" content="تطبيق Discord خفيف لـ Windows بواجهة عربية">
 <link rel="icon" href="icon.png">
@@ -29,6 +29,15 @@ bdi, code { direction: ltr; unicode-bidi: isolate; }
 .note { color: var(--soft); font-size: .95rem; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px 36px; margin: 0; padding: 0; list-style: none; }
 .features li { border-top: 2px solid var(--mark); padding-top: 12px; }
+.plugins { columns: 2 300px; column-gap: 36px; margin: 0; padding: 0; list-style: none; }
+.plugins li { break-inside: avoid; color: var(--soft); margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.plugins b { display: block; color: var(--text); }
+.scroll { overflow-x: auto; margin: 20px 0 12px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+thead th { color: var(--soft); font-size: .95rem; font-weight: 600; }
+.best > * { background: var(--panel); font-weight: 700; }
+.sub { margin-top: 28px; }
 .features p { color: var(--soft); margin: 0; }
 ol { padding-inline-start: 24px; } li { margin-bottom: 8px; }
 details { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 14px 20px; margin-bottom: 12px; }
@@ -44,21 +53,62 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 20px;
   <header class="top">
     <div>
       <h1>Discord أخف، وبالعربية</h1>
-      <p class="lead"><bdi>GlitchCord Lite</bdi> تطبيق صغير لـ <bdi>Windows</bdi> يفتح Discord بواجهة عربية، مع أدوات تحتاجها وأنت تلعب.</p>
-      <a class="get" id="get" href="https://github.com/donnaif/dietydis/releases/download/v1.2.11/GlitchCord-Lite-Setup-0.5.1.exe">تحميل لـ Windows</a>
+      <p class="lead"><bdi>GlitchCord Lite</bdi> تطبيق صغير لـ <bdi>Windows</bdi> يفتح Discord بواجهة عربية، مع أدوات تحتاجها وأنت تلعب. مبرمج بلغة <bdi>Rust</bdi>، ويعيد الرام إلى جهازك عندما تخفيه لتلعب.</p>
+      <a class="get" id="get" href="https://github.com/donnaif/dietydis/releases/download/v1.2.11/GlitchCord-Lite-Setup-0.5.2.exe">تحميل لـ Windows</a>
       <p class="note" id="version">لـ <bdi>Windows 10</bdi> و<bdi>11</bdi>، مجاني.</p>
     </div>
     <img src="icon.png" alt="شعار GlitchCord" width="184" height="184">
   </header>
 
-  <h2>ماذا يقدّم؟</h2>
+  <h2>خفيف على جهازك وأنت تلعب</h2>
+  <p>التطبيق مبرمج بلغة <bdi>Rust</bdi>، وحجم برنامجه 3.5 ميجابايت فقط. لا يحمل معه متصفحاً كاملاً مثل تطبيقات <bdi>Electron</bdi>، بل يستخدم محرك <bdi>WebView2</bdi> الموجود في Windows. وعندما تخفيه لتلعب، يعيد الرام إلى جهازك بعد 15 ثانية.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">حالة التطبيق</th><th scope="col">الرام المستخدمة</th><th scope="col">المعالج</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">مفتوح أمامك</th><td>نحو 600 ميجابايت</td><td>نحو 1% من نواة واحدة</td></tr>
+      <tr><th scope="row">مخفي وأنت تلعب</th><td>نحو 110 ميجابايت</td><td>قريب من 0%</td></tr>
+      <tr class="best"><th scope="row">مخفي مع «وضع اللعب»</th><td>نحو 25 ميجابايت</td><td>قريب من 0%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">قسنا الإصدار <bdi>0.5.2</bdi> على صفحة تسجيل الدخول، بعد دقيقتين من فتحه. يزيد الرقم مع حسابك وسيرفراتك والمكالمات، ويمكنك قياسه على جهازك من «قياس الأداء» في قائمة أيقونة التطبيق بجانب الساعة.</p>
+  <h3 class="sub">كيف تجهّزه قبل اللعب؟</h3>
+  <ol>
+    <li>اضغط بالزر الأيمن على أيقونة التطبيق بجانب الساعة، وفعّل «وضع اللعب».</li>
+    <li>صغّر نافذة التطبيق أو أغلقها، فيبقى في الخلفية ويتجمّد Discord.</li>
+    <li>افتحه متى شئت، فيعود إلى العمل.</li>
+  </ol>
+  <p>لا يتجمّد وأنت في مكالمة، فيستمر صوتك وصوت أصدقائك. وخارج المكالمة تتوقف الإشعارات وتحديث حالتك إلى أن تفتحه، فإن كنت تريدها اترك «وضع اللعب» متوقفاً.</p>
+
+  <h2>مميزات للاعبين</h2>
   <ul class="features">
-    <li><h3>واجهة عربية</h3><p>قوائم Discord بالعربية، واتجاه صحيح للرسائل العربية والإنجليزية. ويمكنك العودة إلى الإنجليزية متى شئت.</p></li>
-    <li><h3>أزرار تعمل داخل اللعبة</h3><p>اكتم المايك أو السماعة، أو «اضغط لتتكلم»، من لوحة المفاتيح أو أزرار الفأرة الجانبية.</p></li>
+    <li><h3>أزرار تعمل داخل اللعبة</h3><p>اكتم المايك أو السماعة، أو «اضغط لتتكلم»، أو اخرج من الروم، من لوحة المفاتيح أو أزرار الفأرة الجانبية.</p></li>
     <li><h3>اسم لعبتك في حالتك</h3><p>يرى أصدقاؤك ما تلعبه، وتستطيع إخفاء أي لعبة أو إيقاف الميزة كلها.</p></li>
-    <li><h3>حالة صحيحة</h3><p>لا تظهر «خامل» وأنت في منتصف اللعب.</p></li>
+    <li><h3>لا تظهر «خامل» وأنت تلعب</h3><p>يعرف التطبيق أنك على الجهاز حتى لو كانت اللعبة هي المفتوحة أمامك.</p></li>
+    <li><h3>وضع الأداء</h3><p>يوقف حركات Discord وتأثيراته، ليخفّ على الأجهزة الضعيفة.</p></li>
+    <li><h3>لا يقاطع لعبك</h3><p>نافذة التحديث تنتظر حتى تفتح التطبيق وتنهي مكالمتك.</p></li>
     <li><h3>عدد الإشعارات على الأيقونة</h3><p>تعرف ما فاتك من شريط المهام دون فتح التطبيق.</p></li>
-    <li><h3>خفيف</h3><p>ملف التثبيت أقل من 3 ميجابايت، لأنه يستخدم محرك <bdi>WebView2</bdi> الموجود في Windows. ووضع اللعب يجمّد Discord وهو مخفي.</p></li>
+  </ul>
+
+  <h2>الواجهة</h2>
+  <ul class="features">
+    <li><h3>عربية</h3><p>قوائم Discord بالعربية، واتجاه صحيح للرسائل العربية والإنجليزية. ويمكنك العودة إلى الإنجليزية متى شئت.</p></li>
+    <li><h3>يبدأ مع Windows</h3><p>اختر «التشغيل مخفياً مع Windows» من أيقونة التطبيق بجانب الساعة، فيكون جاهزاً دون أن يفتح نافذته.</p></li>
+    <li><h3>حجم على راحتك</h3><p>كبّر الواجهة بـ <bdi>Ctrl</bdi> و<bdi>+</bdi>، وصغّرها بـ <bdi>Ctrl</bdi> و<bdi>-</bdi>، ويحفظ التطبيق اختيارك.</p></li>
+  </ul>
+
+  <h2>أكثر من 160 إضافة</h2>
+  <p>كلها داخل التطبيق دون تحميل إضافي. فعّل ما يناسبك من الإعدادات، ثم <bdi>Plugins</bdi>. ومعظمها متوقف في البداية حتى يبقى التطبيق خفيفاً. وبعض الإضافات تحتاج خدمات خارجية يمنعها Discord، فقد لا تعمل. من أبرز الإضافات:</p>
+  <ul class="plugins">
+    <li><b><bdi>VolumeBooster</bdi></b> رفع صوت الأعضاء والبث فوق الحد المعتاد</li>
+    <li><b><bdi>CallTimer</bdi></b> مدة بقائك في المكالمة</li>
+    <li><b><bdi>AutoMoveAllMembers</bdi></b> نقل كل من معك إلى روم آخر بضغطة، إن كانت لديك صلاحية النقل</li>
+    <li><b><bdi>AutoFollowFriend</bdi></b> دخول الروم الذي يدخله صديقك</li>
+    <li><b><bdi>ChannelTabs</bdi></b> القنوات في تبويبات مثل المتصفح</li>
+    <li><b><bdi>PinDMs</bdi></b> تثبيت المحادثات الخاصة المهمة في الأعلى</li>
+    <li><b><bdi>PictureInPicture</bdi></b> الفيديو في نافذة صغيرة فوق البرامج</li>
+    <li><b><bdi>StatusPresets</bdi></b> حالات جاهزة تبدّل بينها بسرعة</li>
+    <li><b><bdi>CommandPalette</bdi></b> أوامر سريعة من لوحة المفاتيح</li>
+    <li><b><bdi>SpotifyControls</bdi></b> التحكم في <bdi>Spotify</bdi> من داخل Discord</li>
   </ul>
 
   <h2>التثبيت</h2>

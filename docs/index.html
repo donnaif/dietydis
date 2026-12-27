@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GlitchCord Lite: تطبيق Discord خفيف بالعربية</title>
-<meta name="description" content="تطبيق Discord خفيف لـ Windows بواجهة عربية، مبرمج بلغة Rust: وضع لعب يوفّر الرام، وأزرار اختصار داخل اللعبة، وأكثر من 160 إضافة.">
+<title>GlitchCord: تطبيق Discord خفيف بالعربية لـ Windows والأندرويد</title>
+<meta name="description" content="تطبيق Discord خفيف لـ Windows بواجهة عربية، مبرمج بلغة Rust: وضع لعب يوفّر الرام، وأزرار اختصار داخل اللعبة، وأكثر من 160 إضافة. ومعه نسخة تجريبية للأندرويد.">
 <meta property="og:title" content="GlitchCord Lite">
 <meta property="og:description" content="تطبيق Discord خفيف لـ Windows بواجهة عربية">
 <link rel="icon" href="icon.png">
@@ -26,6 +26,8 @@ bdi, code { direction: ltr; unicode-bidi: isolate; }
 .lead { font-size: 1.2rem; color: var(--soft); }
 .get { display: inline-block; margin: 14px 0 10px; padding: 14px 30px; border-radius: 12px; background: var(--accent); color: #2a0f1b; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
 .get:hover { background: #fff; }
+.get.second { background: transparent; color: var(--text); border: 2px solid var(--accent); padding: 12px 28px; margin-inline-start: 10px; }
+.get.second:hover { background: var(--panel); }
 .note { color: var(--soft); font-size: .95rem; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px 36px; margin: 0; padding: 0; list-style: none; }
 .features li { border-top: 2px solid var(--mark); padding-top: 12px; }
@@ -45,7 +47,7 @@ summary { cursor: pointer; font-weight: 600; }
 details p:first-of-type { margin-top: 12px; }
 .hash { display: block; direction: ltr; text-align: left; overflow-wrap: anywhere; background: #0f070b; padding: 10px 14px; border-radius: 8px; font: 14px/1.6 Consolas, monospace; }
 footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--soft); font-size: .95rem; }
-@media (max-width: 640px) { main { padding-top: 32px; } .top { grid-template-columns: 1fr; gap: 20px; } .top img { width: 104px; height: 104px; order: -1; } }
+@media (max-width: 640px) { main { padding-top: 32px; } .get.second { margin-inline-start: 0; } .top { grid-template-columns: 1fr; gap: 20px; } .top img { width: 104px; height: 104px; order: -1; } }
 </style>
 </head>
 <body>
@@ -55,6 +57,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 20px;
       <h1>Discord أخف، وبالعربية</h1>
       <p class="lead"><bdi>GlitchCord Lite</bdi> تطبيق صغير لـ <bdi>Windows</bdi> يفتح Discord بواجهة عربية، مع أدوات تحتاجها وأنت تلعب. مبرمج بلغة <bdi>Rust</bdi>، ويعيد الرام إلى جهازك عندما تخفيه لتلعب.</p>
       <a class="get" id="get" href="https://github.com/donnaif/dietydis/releases/download/v1.2.11/GlitchCord-Lite-Setup-0.5.6.exe">تحميل لـ Windows</a>
+      <a class="get second" href="#android">للأندرويد</a>
       <p class="note" id="version">لـ <bdi>Windows 10</bdi> و<bdi>11</bdi>، مجاني.</p>
     </div>
     <img src="icon.png" alt="شعار GlitchCord" width="184" height="184">
@@ -130,24 +133,53 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 20px;
     <code class="hash" id="hash"></code>
   </details>
 
+  <h2 id="android">للأندرويد <span class="note">(نسخة تجريبية)</span></h2>
+  <p>نسخة <bdi>GlitchCord</bdi> للجوال والتابلت، من أندرويد 8 وما بعده. تفتح Discord بالعربية مع الإضافات نفسها، وفيها مشاركة الشاشة، واختيار السبيكر أو سماعة الأذن أو البلوتوث.</p>
+  <a class="get" id="get-android" href="https://github.com/donnaif/dietydis/releases/download/v1.2.11/GlitchCord-Android-0.3.0.apk">تحميل للأندرويد</a>
+  <p class="note" id="version-android">ملف <bdi>APK</bdi>، مجاني.</p>
+  <ol>
+    <li>افتح هذه الصفحة من جوالك وحمّل الملف، ثم افتحه.</li>
+    <li>سيطلب أندرويد السماح بالتثبيت من المتصفح، لأن التطبيق ليس في متجر <bdi>Google Play</bdi>. وافق إن كنت حمّلته من هذه الصفحة.</li>
+    <li>سجّل الدخول في صفحة Discord نفسها. التطبيق لا يقرأ كلمة مرورك ولا يحفظها.</li>
+  </ol>
+  <p>يفحص التطبيق التحديثات بنفسه ويسألك قبل تثبيتها. وصوت التطبيقات في مشاركة الشاشة يحتاج أندرويد 10 أو أحدث.</p>
+  <details id="check-android" hidden>
+    <summary>بصمة ملف الأندرويد</summary>
+    <p>هذه بصمة <bdi>SHA-256</bdi> للملف الأصلي:</p>
+    <code class="hash" id="hash-android"></code>
+  </details>
+
   <h2>قبل أن تبدأ</h2>
   <details open><summary>هل هذا تطبيق رسمي من Discord؟</summary><p>لا. مشروع مستقل لا علاقة له بشركة Discord. وتعديل برنامج Discord يخالف شروط استخدامه، فالمسؤولية على من يستخدمه.</p></details>
   <details><summary>ماذا يعرف التطبيق عني؟</summary><p>لا يوجد خادم خاص بنا ولا إحصاءات. تتواصل صفحة Discord مع Discord كما في المتصفح، ويتصل التطبيق بـ GitHub للبحث عن تحديثات، ويحمّل من Discord قائمة الألعاب المعروفة. تُقارَن البرامج المفتوحة بهذه القائمة على جهازك، ولا يصل إلى Discord من ذلك إلا اسم اللعبة ووقت بدئها. وقد تتصل الإضافات التي تفعّلها بنفسك بخدمات أخرى.</p></details>
-  <details><summary>كيف أحذفه؟</summary><p>من إعدادات Windows، ثم التطبيقات، ثم <bdi>GlitchCord Lite</bdi>، ثم إلغاء التثبيت.</p></details>
+  <details><summary>كيف أحذفه؟</summary><p>من إعدادات Windows، ثم التطبيقات، ثم <bdi>GlitchCord Lite</bdi>، ثم إلغاء التثبيت. وفي الأندرويد: اضغط مطولاً على أيقونته، ثم إلغاء التثبيت.</p></details>
 
   <footer>
     مبني على <bdi>Vencord</bdi>، برخصة <bdi>GPL-3.0</bdi>. اسم Discord علامة تجارية لشركة <bdi>Discord Inc.</bdi>
   </footer>
 </main>
 <script>
-// The newest Lite installer in the latest release. Without an answer, the button still downloads the version written in the page
+// The newest files in the latest release. Without an answer, the buttons still download the versions written in the page
 fetch("https://api.github.com/repos/donnaif/dietydis/releases/latest").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(release => {
-    const number = a => /^GlitchCord-Lite-Setup-(\d+)\.(\d+)\.(\d+)\.exe$/.exec(a.name)?.slice(1).reduce((n, p) => n * 1000 + +p, 0);
-    const newest = release.assets.filter(number).sort((a, b) => number(b) - number(a))[0];
+    const latest = pattern => {
+        const number = a => pattern.exec(a.name)?.slice(1).reduce((n, p) => n * 1000 + +p, 0);
+        return release.assets.filter(number).sort((a, b) => number(b) - number(a))[0];
+    };
+    const size = a => (a.size / 1048576).toFixed(1);
+    const app = latest(/^GlitchCord-Android-(\d+)\.(\d+)\.(\d+)\.apk$/);
+    if (app) {
+        document.getElementById("get-android").href = app.browser_download_url;
+        document.getElementById("version-android").innerHTML = `الإصدار <bdi>${app.name.match(/\d+\.\d+\.\d+/)[0]}</bdi>، بحجم <bdi>${size(app)}</bdi> ميجابايت، ملف <bdi>APK</bdi>. مجاني.`;
+        if (app.digest?.startsWith("sha256:")) {
+            document.getElementById("hash-android").textContent = app.digest.slice(7);
+            document.getElementById("check-android").hidden = false;
+        }
+    }
+    const newest = latest(/^GlitchCord-Lite-Setup-(\d+)\.(\d+)\.(\d+)\.exe$/);
     if (!newest) return;
     document.getElementById("get").href = newest.browser_download_url;
     const version = newest.name.match(/\d+\.\d+\.\d+/)[0];
-    document.getElementById("version").innerHTML = `الإصدار <bdi>${version}</bdi>، بحجم <bdi>${(newest.size / 1048576).toFixed(1)}</bdi> ميجابايت، لـ <bdi>Windows 10</bdi> و<bdi>11</bdi>. مجاني.`;
+    document.getElementById("version").innerHTML = `الإصدار <bdi>${version}</bdi>، بحجم <bdi>${size(newest)}</bdi> ميجابايت، لـ <bdi>Windows 10</bdi> و<bdi>11</bdi>. مجاني.`;
     if (!newest.digest?.startsWith("sha256:")) return;
     document.getElementById("command").textContent = `(Get-FileHash .\\${newest.name}).Hash.ToLower()`;
     document.getElementById("hash").textContent = newest.digest.slice(7);
